@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - First version of the Samsung Family Hub integration, created from the Gladys JavaScript template.
@@ -29,4 +31,5 @@ the notes of the version's GitHub Release.
 
 - The example code of the template (demo devices, Open-Meteo weather station) and its manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/prohand/gladys-samsung-family-hub/commits/main
+[Unreleased]: https://github.com/prohand/gladys-samsung-family-hub/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-samsung-family-hub/releases/tag/v1.1.0
