@@ -10,21 +10,19 @@
 // rest of the code never has to deal with `undefined`.
 // -----------------------------------------------------------------------------
 
+// Bounds of the refresh interval, in seconds (same as the manifest min/max).
+export const MIN_REFRESH_INTERVAL = 60;
+export const MAX_REFRESH_INTERVAL = 3600;
+
 // Defaults: they MUST stay consistent with the `default` values declared in the
 // `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // IP address (or host name) of the refrigerator on the home network. No
+  // default: the integration stays idle until the user fills it in.
+  ip_address: '',
+  // Seconds between two reads of the interior photos. The fridge only takes
+  // new photos when its door closes, so there is no point in reading faster.
+  refresh_interval: 300,
 };
 
 /**
@@ -32,14 +30,15 @@ export const DEFAULT_CONFIG = {
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const interval = Number(raw.refresh_interval ?? DEFAULT_CONFIG.refresh_interval);
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    ip_address: String(raw.ip_address ?? DEFAULT_CONFIG.ip_address).trim(),
+    // Config may arrive as strings from a form; an invalid value falls back to
+    // the default, an out-of-range one is clamped.
+    refresh_interval: Number.isFinite(interval)
+      ? Math.min(MAX_REFRESH_INTERVAL, Math.max(MIN_REFRESH_INTERVAL, Math.round(interval)))
+      : DEFAULT_CONFIG.refresh_interval,
   };
 }
