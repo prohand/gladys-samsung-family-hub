@@ -8,8 +8,9 @@ contributors.
 A Gladys Assistant **external integration**: a Node.js service (Node 22+, ESM,
 no build step) that runs in its own sandboxed Docker container and talks to
 Gladys through
-[`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js),
-its only runtime dependency. It started from the official JavaScript template.
+[`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js);
+its only other runtime dependency is `jpeg-js` (pure JavaScript, to downscale the
+fridge photos). It started from the official JavaScript template.
 
 ## Commands
 
@@ -32,15 +33,18 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+src/hub.js                        the fridge state: refresh timer, photos, scene triggers
+src/familyHub.js                  local HTTP client of the fridge (port 17654)
+src/image.js                      camera image format (downscale past 150 KB, jpeg-js)
+src/devices/index.js              discovery list (one camera per interior camera) + routing
+src/devices/fridgeCamera.js       camera device payload and external ids
+src/actions.js                    manifest `actions` (Configuration screen buttons)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/en.md, fr.md, de.md, es.md   user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake fridge
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

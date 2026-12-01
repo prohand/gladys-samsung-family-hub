@@ -1,12 +1,14 @@
 # Samsung Family Hub
 
-Samsung Family Hub refrigerators: interior camera image
+See inside a Samsung Family Hub refrigerator from Gladys: the photos of its interior cameras become Gladys cameras, read locally from the fridge (no Samsung cloud), with scene triggers, a scene action and a dashboard widget.
 
-_Intégration Samsung Family Hub pour Gladys Assistant._
+_Voyez l'intérieur de votre réfrigérateur Samsung Family Hub depuis Gladys : photos des caméras intérieures, lues en local._
+
+The fridge protocol is the one of the Home Assistant [`familyhub`](https://www.home-assistant.io/integrations/familyhub/) integration: `glazeCameraInfo.txt` then one JPEG per camera, over HTTP on port 17654 of the fridge.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-samsung-family-hub/issues).
+> Status: first version. Follow the progress in the [issues](https://github.com/prohand/gladys-samsung-family-hub/issues).
 
 ## Install
 

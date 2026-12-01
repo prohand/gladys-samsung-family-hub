@@ -3,79 +3,82 @@
   "type": "device",
   "name": "Samsung Family Hub",
   "description": {
-    "en": "Samsung Family Hub refrigerators: interior camera image",
-    "fr": "Intégration Samsung Family Hub pour Gladys Assistant.",
-    "de": "Samsung Family Hub-Integration für Gladys Assistant.",
-    "es": "Integración de Samsung Family Hub para Gladys Assistant."
+    "en": "See inside your Samsung Family Hub fridge: interior camera photos, read locally.",
+    "fr": "Voyez l'intérieur de votre frigo Samsung Family Hub : photos des caméras, en local.",
+    "de": "Blick in Ihren Samsung Family Hub: Fotos der Innenkameras, lokal abgerufen.",
+    "es": "Vea el interior de su nevera Samsung Family Hub: fotos de las cámaras, en local."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-samsung-family-hub:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-samsung-family-hub/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Gladys reads the photos of the fridge's interior cameras on your home network, without the Samsung cloud. Give the fridge a fixed IP address in your router, then enter it below.",
+        "fr": "Gladys lit les photos des caméras intérieures du réfrigérateur sur votre réseau local, sans le cloud Samsung. Donnez au réfrigérateur une adresse IP fixe dans votre box, puis saisissez-la ci-dessous.",
+        "de": "Gladys liest die Fotos der Innenkameras des Kühlschranks in Ihrem Heimnetz, ohne die Samsung-Cloud. Geben Sie dem Kühlschrank im Router eine feste IP-Adresse und tragen Sie sie unten ein.",
+        "es": "Gladys lee las fotos de las cámaras interiores del frigorífico en su red local, sin la nube de Samsung. Asigne al frigorífico una dirección IP fija en su router e introdúzcala abajo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/prohand/gladys-samsung-family-hub/blob/main/docs/en.md",
+          "label": {
+            "en": "Documentation",
+            "fr": "Documentation",
+            "de": "Dokumentation",
+            "es": "Documentación"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "ip_address",
+      "type": "string",
+      "label": {
+        "en": "Refrigerator IP address",
+        "fr": "Adresse IP du réfrigérateur",
+        "de": "IP-Adresse des Kühlschranks",
+        "es": "Dirección IP del frigorífico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Find it in the device list of your router, or in the Wi-Fi settings of the fridge screen.",
+        "fr": "Trouvez-la dans la liste des appareils de votre box, ou dans les réglages Wi-Fi de l'écran du frigo.",
+        "de": "Zu finden in der Geräteliste Ihres Routers oder in den WLAN-Einstellungen des Kühlschrank-Displays.",
+        "es": "Búsquela en la lista de dispositivos de su router o en los ajustes Wi-Fi de la pantalla de la nevera."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "refresh_interval",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Gladys reads the photos, in seconds. The fridge takes new ones when its door closes.",
+        "fr": "Fréquence de lecture des photos, en secondes. Le frigo en prend de nouvelles à la fermeture de la porte.",
+        "de": "Wie oft Gladys die Fotos liest, in Sekunden. Der Kühlschrank macht neue, wenn die Tür schließt.",
+        "es": "Cada cuántos segundos Gladys lee las fotos. La nevera toma nuevas al cerrar la puerta."
       },
       "required": false,
       "default": 300,
@@ -85,95 +88,182 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "photo_updated",
+      "label": {
+        "en": "New fridge photo",
+        "fr": "Nouvelle photo du frigo",
+        "de": "Neues Kühlschrankfoto",
+        "es": "Nueva foto de la nevera"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An interior camera took a new photo, usually after the door was closed.",
+        "fr": "Une caméra intérieure a pris une nouvelle photo, en général après la fermeture de la porte.",
+        "de": "Eine Innenkamera hat ein neues Foto gemacht, meist nachdem die Tür geschlossen wurde.",
+        "es": "Una cámara interior ha tomado una nueva foto, normalmente tras cerrar la puerta."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "camera_index",
+          "type": "number",
+          "label": {
+            "en": "Camera number",
+            "fr": "Numéro de caméra",
+            "de": "Kameranummer",
+            "es": "Número de cámara"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fridge_offline",
+      "label": {
+        "en": "Fridge unreachable",
+        "fr": "Frigo injoignable",
+        "de": "Kühlschrank nicht erreichbar",
+        "es": "Nevera inaccesible"
+      },
+      "description": {
+        "en": "The refrigerator stopped answering on the local network.",
+        "fr": "Le réfrigérateur ne répond plus sur le réseau local.",
+        "de": "Der Kühlschrank antwortet im lokalen Netz nicht mehr.",
+        "es": "El frigorífico ha dejado de responder en la red local."
+      },
+      "variables": [
+        {
+          "key": "error",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Reason",
+            "fr": "Raison",
+            "de": "Grund",
+            "es": "Motivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fridge_online",
+      "label": {
+        "en": "Fridge reachable again",
+        "fr": "Frigo de nouveau joignable",
+        "de": "Kühlschrank wieder erreichbar",
+        "es": "Nevera accesible de nuevo"
+      },
+      "description": {
+        "en": "The refrigerator answers again after being unreachable.",
+        "fr": "Le réfrigérateur répond de nouveau après avoir été injoignable.",
+        "de": "Der Kühlschrank antwortet wieder, nachdem er nicht erreichbar war.",
+        "es": "El frigorífico vuelve a responder tras estar inaccesible."
+      },
+      "variables": [
+        {
+          "key": "camera_count",
+          "type": "number",
+          "label": {
+            "en": "Interior cameras",
+            "fr": "Caméras intérieures",
+            "de": "Innenkameras",
+            "es": "Cámaras interiores"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_photos",
+      "label": {
+        "en": "Refresh the fridge photos",
+        "fr": "Rafraîchir les photos du frigo",
+        "de": "Kühlschrankfotos aktualisieren",
+        "es": "Actualizar las fotos de la nevera"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read every interior camera now and update the camera devices, e.g. before sending a photo.",
+        "fr": "Lit toutes les caméras intérieures et met à jour les appareils caméra, ex. avant d'envoyer une photo.",
+        "de": "Liest alle Innenkameras und aktualisiert die Kamerageräte, z. B. vor dem Senden eines Fotos.",
+        "es": "Lee todas las cámaras interiores y actualiza los dispositivos, p. ej. antes de enviar una foto."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "camera_count",
+          "type": "number",
+          "label": {
+            "en": "Interior cameras",
+            "fr": "Caméras intérieures",
+            "de": "Innenkameras",
+            "es": "Cámaras interiores"
+          }
+        },
+        {
+          "key": "updated_count",
+          "type": "number",
+          "label": {
+            "en": "New photos",
+            "fr": "Nouvelles photos",
+            "de": "Neue Fotos",
+            "es": "Fotos nuevas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "fridge_interior",
+      "label": {
+        "en": "Inside the fridge",
+        "fr": "Intérieur du frigo",
+        "de": "Im Kühlschrank",
+        "es": "Interior de la nevera"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Last photo of an interior camera, fridge connection and a refresh button.",
+        "fr": "Dernière photo d'une caméra intérieure, connexion du frigo et bouton de rafraîchissement.",
+        "de": "Letztes Foto einer Innenkamera, Verbindung des Kühlschranks und Aktualisieren-Knopf.",
+        "es": "Última foto de una cámara interior, conexión de la nevera y botón de actualización."
+      },
+      "icon": "camera",
+      "settings": [
+        {
+          "key": "camera",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          }
+        }
+      ],
+      "action_timeout_seconds": 30
     }
   ]
 }
